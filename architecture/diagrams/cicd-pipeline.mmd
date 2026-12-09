@@ -1,0 +1,21 @@
+flowchart LR
+    Developer[Developer] --> Git[Git Repository]
+    Git --> PR[Pull Request and Review]
+    PR --> CI[CI/CD Orchestrator]
+
+    CI --> Build[Build and Package]
+    Build --> Artifact[(Artifact Repository)]
+    Artifact --> SAST[SAST]
+    SAST --> Scan[Dependency and Container Scan]
+    Scan --> Test[Integration and Contract Tests]
+    Test --> DAST[DAST]
+    DAST --> Policy[Policy and Compliance Gate]
+    Policy --> Approve[Required Approval]
+    Approve --> Deploy[Deployment Controller]
+
+    Deploy --> BG[Blue-Green or Canary]
+    BG --> Verify[Health and Metric Verification]
+    Verify -->|Pass| Traffic[Shift Production Traffic]
+    Verify -->|Fail| Rollback[Automatic Rollback]
+    Traffic --> Monitor[Monitoring and Alerting]
+    Monitor --> Complete[Release Complete]

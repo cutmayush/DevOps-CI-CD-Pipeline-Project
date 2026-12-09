@@ -1,0 +1,22 @@
+flowchart TB
+    subgraph Kubernetes["Production Kubernetes Cluster"]
+        LB[Ingress or Service Mesh]
+        subgraph Blue["Blue Release"]
+            BApp[Application]
+            BDB[(Shared Database)]
+        end
+        subgraph Green["Green Release"]
+            GApp[Application]
+        end
+        LB -->|Current traffic| BApp
+        LB -.->|Validation traffic| GApp
+        BApp --> BDB
+        GApp --> BDB
+    end
+
+    Deploy[Deployment Controller] --> Green
+    Monitor[Prometheus, Logs, Traces, Alerts] --> Verify[Deployment Verification]
+    LB --> Monitor
+    Verify -->|Healthy| Shift[Shift Traffic]
+    Verify -->|Unhealthy| Rollback[Restore Blue Traffic]
+    Shift --> LB
